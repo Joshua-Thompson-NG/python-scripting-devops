@@ -1,0 +1,6 @@
+
+2026-12-01T09:00:00Z INFO Application started
+2026-12-01T09:00:05Z WARN Disk usage reached 80%
+2026-12-01T09:00:10Z ERROR Failed to connect to database
+2026-12-01T09:00:11Z INFO Retrying database connection
+2026-12-01T09:00:15Z INFO Application ready

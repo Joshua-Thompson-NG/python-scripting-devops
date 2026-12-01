@@ -1,47 +1,52 @@
 #!/usr/bin/env python3
-"""Counts lines, words, and bytes of input"""
+"""
+Imports from mwc_lib.py and uses them to count lines, words, and bytes in a file or text.
+"""
 
 import argparse
 import sys
-from pathlib import Path
+
+import mwc_lib
 
 
-def parse_args(argv=None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Counts lines, words, and bytes of input")
+def parse_args() -> argparse.Namespace:
+    """Parse command line arguments."""
+    parser = argparse.ArgumentParser(description="Counts lines, words, and bytes in a file or text.")
+    parser.add_argument("--file_path", type=str, help="Path to the file to count lines, words, and bytes.")
+    parser.add_argument("--text", type=str, help="Text to count lines, words, and bytes.")
+    return parser.parse_args()
 
-    parser.add_argument(
-        "files",nargs="+", type="Path", help="Path to the file to be counted.")
-    args = parser.parse_args(argv)
-    if args.files is not None:
-        data = args.input
+def main() -> int:
+    args = parse_args()
+    if args.file_path is not None:
+        file_path = args.file_path
+        counts = mwc_lib.count_f(file_path)
+        print(f"Counts for file '{file_path}':")
+        print(f"Lines: {counts['lines']}")
+        print(f"Words: {counts['words']}")
+        print(f"Bytes: {counts['bytes']}")
+    elif args.text is not None:
+        text = args.text
+        counts = mwc_lib.count_l(text)
+        print("Counts for provided text:")
+        print(f"Lines: {counts['lines']}")
+        print(f"Words: {counts['words']}")
+        print(f"Bytes: {counts['bytes']}")
     elif not sys.stdin.isatty():
-        data = sys.stdin.read().strip()
-    return args
+        text = sys.stdin.read()
+        counts = mwc_lib.count_l(text)
+        print("Counts for standard input:")
+        print(f"Lines: {counts['lines']}")
+        print(f"Words: {counts['words']}")
+        print(f"Bytes: {counts['bytes']}")
+    else:
+        print("Error: Provide a file path, text, or pipe input to count.")
+        return 1
     
-
-def main(argv=None) -> int:
-    args = parse_args(argv)
-    failed = False # Check that no file failed
-
-    
-    
-
-
-    for file_path in data:
-        if not file_path.exists():
-            print("Error: {file_path} does not exist.", file=sys.stderr)
-            failed = True
-            continue
-        if not file_path.is_file():
-            print(f"Error: {file_path} is not a file.", file=sys.stderr)
-            failed = True
-            continue
-
-        
-
-
+    return 0
 
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
