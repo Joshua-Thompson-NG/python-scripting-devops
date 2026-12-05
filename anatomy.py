@@ -8,13 +8,16 @@ import sys
 def parse_args() -> argparse.Namespace:
     """Parse command line arguments."""
     parser = argparse.ArgumentParser(description="One-line description of what script does.")
-    parser.add_argument('--verbose', '-v', action='store_true', help='Enable verbose output.')
     return parser.parse_args()
+
+def main_action(args: argparse.Namespace) -> None:
+    """Perform the main action of the script."""
+    # Implement the main functionality here
+    pass
 
 def main() -> int:
     args = parse_args()
-    if args.verbose:
-        print("Verbose output enabled.")
+    main_action(args)
     
     return 0
 
